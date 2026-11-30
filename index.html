@@ -4,140 +4,357 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이승재 포트폴리오</title>
-<meta name="description" content="KOREATECH 이승재의 프로젝트 포트폴리오">
+<meta name="description" content="한국기술교육대학교 이승재의 포트폴리오: 연락처, 많이 쓴 언어, 최신 프로젝트">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root {
-  --bg: #f7f8f6; --surface: #ffffff; --ink: #222a33; --muted: #66707c; --line: #e2e6e9;
-  --accent: #1e8560; --accent-soft: #e6f4ee; --chip: #eef1f3;
-  --font-display: "Jua", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1d2330;
+  --muted: #667085;
+  --line: #e3e7ee;
+  --accent: #3b5bdb;
+  --accent-soft: #edf1ff;
   --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-code: "JetBrains Mono", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #14181d; --surface: #1c2229; --ink: #e8ecf0; --muted: #9ea7b2; --line: #2e3640;
-          --accent: #45c393; --accent-soft: #1d3a30; --chip: #27303a; color-scheme: dark; }
+  :root:not([data-theme="light"]) {
+    --bg: #14161b; --card: #1c1f26; --text: #e6e9ef; --muted: #9aa3b2; --line: #2d323c;
+    --accent: #8ea6ff; --accent-soft: #232a40; color-scheme: dark;
+  }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
-a { color: inherit; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+section { padding-block: 28px; }
+h2 { font-size: 1.3rem; margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+h2 small { font-size: .85rem; font-weight: 400; color: var(--muted); }
 
-header { border-bottom: 1px solid var(--line); background: var(--surface); }
-header .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; gap: 12px; flex-wrap: wrap; }
-.logo { font-family: var(--font-display); font-size: 1.35rem; color: var(--accent); text-decoration: none; }
-nav { display: flex; gap: 4px; flex-wrap: wrap; }
-nav a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: .95rem; }
-nav a:hover { background: var(--accent-soft); color: var(--accent); }
+/* 머리글 */
+.site-head { background: var(--card); border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 14px; }
+.home { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+.site-head nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-head nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: .95rem; }
+.site-head nav a:hover { background: var(--accent-soft); color: var(--accent); }
 
-.hero { padding-block: 56px 36px; }
-.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 8px; line-height: 1.2; }
-.hero p { margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 40em; }
-.hero .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
-.chip { display: inline-block; background: var(--chip); color: var(--muted); font-size: .85rem; padding: 4px 12px; border-radius: 999px; }
+/* 소개 + 연락처 */
+.intro { padding-block: 52px 20px; }
+.intro h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.2; margin: 0 0 10px; letter-spacing: -.02em; }
+.intro p { color: var(--muted); margin: 0; max-width: 36em; font-size: 1.05rem; }
+.contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 26px; }
+.contact { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: var(--text); min-width: 0; }
+.contact:hover { border-color: var(--accent); }
+.contact .ic { width: 38px; height: 38px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.contact .ic svg { width: 19px; height: 19px; }
+.contact span { display: block; font-size: .8rem; color: var(--muted); }
+.contact b { display: block; font-weight: 500; font-size: .95rem; overflow-wrap: anywhere; }
 
-.section-title { display: flex; align-items: center; gap: 10px; margin: 8px 0 18px; font-size: 1.15rem; font-weight: 700; }
-.section-title::after { content: ""; flex: 1; height: 2px; background: var(--accent); opacity: .35; border-radius: 2px; }
+/* 많이 쓴 언어 */
+.lang-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+.lang-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--line); }
+.lang-bar i { display: block; height: 100%; }
+.lang-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px 18px; }
+.lang-list li { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.lang-list .pct { margin-left: auto; font-family: var(--font-code); font-size: .85rem; color: var(--muted); }
+.note { color: var(--muted); font-size: .85rem; margin: 12px 0 0; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding-bottom: 56px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+/* 기술 스택 */
+.stack-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 22px; }
+.stack-group { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; padding-block: 14px; border-bottom: 1px dashed var(--line); }
+.stack-group:last-child { border-bottom: 0; }
+.stack-group h3 { margin: 0; font-size: .92rem; font-weight: 600; color: var(--muted); }
+.stack-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.stack-group li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 6px; border: 1px solid var(--line); border-radius: 999px; font-size: .93rem; font-weight: 500; }
+.si { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, transparent); }
+.si svg { width: 16px; height: 16px; fill: var(--c); }
+@media (max-width: 560px) { .stack-group { grid-template-columns: 1fr; gap: 8px; } }
+
+/* 프로젝트가 많을 때 더 보기 */
+.more-row { display: flex; justify-content: center; margin-top: 20px; }
+.more-btn { font: inherit; font-size: .93rem; font-weight: 600; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 9px 22px; cursor: pointer; }
+.more-btn:hover { border-color: var(--accent); color: var(--accent); }
+.more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 프로젝트 종류 고르기 */
+.proj-head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.proj-head h2 { margin: 0; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filters button { font: inherit; font-size: .92rem; font-weight: 600; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.filters button:hover { color: var(--text); border-color: var(--accent); }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 최신 프로젝트 카드 */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: inset 0 3px 0 var(--accent); padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
-.icon svg { width: 24px; height: 24px; }
-.actions { display: flex; gap: 6px; }
-.actions a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); text-decoration: none; }
-.actions a:hover { border-color: var(--accent); color: var(--accent); }
-.actions svg { width: 17px; height: 17px; }
-.card h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; margin: 0; line-height: 1.25; }
-.card .sub { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
-.role { font-size: .9rem; font-weight: 600; color: var(--accent); }
-.card p.desc { margin: 0; font-size: .96rem; }
-.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
-.more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--accent); text-decoration: none; font-size: .95rem; }
-.more:hover { text-decoration: underline; }
+.card h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; overflow-wrap: anywhere; }
+.badge { flex: none; font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.card .desc { margin: 0; color: var(--muted); font-size: .93rem; }
+.card .role { margin: 0; font-size: .9rem; font-weight: 600; }
+.meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); }
+.meta .lang { display: inline-flex; align-items: center; gap: 6px; }
+.links { display: flex; gap: 8px; flex-wrap: wrap; }
+.links a { font-size: .85rem; font-weight: 600; text-decoration: none; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); }
+.links a:hover { border-color: var(--accent); color: var(--accent); }
+.empty { color: var(--muted); }
 
-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
-footer .wrap { padding-block: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.site-foot { border-top: 1px solid var(--line); margin-top: 28px; }
+.site-foot .wrap { padding-block: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .88rem; }
+.site-foot a { color: var(--muted); }
 </style>
 </head>
 <body>
 
-<header>
+<header class="site-head">
   <div class="wrap">
-    <a class="logo" href="./">이승재</a>
+    <a class="home" href="./">이승재</a>
     <nav aria-label="주 메뉴">
+      <a href="#languages">언어</a>
+      <a href="#stack">스택</a>
       <a href="#projects">프로젝트</a>
-      <a href="project.html">룸메 매칭 자세히</a>
-      <a href="https://github.com/foam0315">GitHub</a>
+      <a href="#contact">연락처</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <section class="intro" id="contact">
     <div class="wrap">
-      <h1>안녕하세요, 이승재입니다</h1>
-      <p>한국기술교육대학교(KOREATECH)에서 공부하고 있습니다. 창의적공학설계(AD) 팀 프로젝트로 기숙사 룸메이트 매칭 웹사이트를 만들었고, 그중 성향 입력(설문) 페이지를 맡았습니다.</p>
-      <div class="meta">
-        <span class="chip">KOREATECH 26학번</span>
-        <span class="chip">GitHub · foam0315</span>
+      <h1>이승재</h1>
+      <p>한국기술교육대학교 1학년입니다. 만든 프로젝트와 많이 쓴 언어를 이곳에 모아 두고 있습니다.</p>
+      <div class="contacts">
+        <a class="contact" href="mailto:foam0315@koreatech.ac.kr">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <div><span>학교 메일</span><b>foam0315@koreatech.ac.kr</b></div>
+        </a>
+        <a class="contact" href="mailto:a01045666684@gmail.com">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><span>Gmail</span><b>a01045666684@gmail.com</b></div>
+        </a>
+        <a class="contact" href="https://github.com/foam0315">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></span>
+          <div><span>GitHub</span><b>foam0315</b></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <div class="wrap">
+      <h2>많이 쓴 언어</h2>
+      <div class="lang-box">
+        <div class="lang-bar" id="langBar" role="img" aria-label="언어 비율을 불러오는 중"></div>
+        <ul class="lang-list" id="langList"><li class="empty">GitHub에서 불러오는 중이에요…</li></ul>
+        <p class="note">내 GitHub 저장소와 참여한 팀 저장소의 코드 양을 기준으로 자동 계산돼요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <h2>기술 스택</h2>
+      <div class="stack-box">
+        <div class="stack-group">
+          <h3>언어</h3>
+          <ul>
+            <li><span class="si" style="--c:#E34F26"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span>HTML</li><li><span class="si" style="--c:#1572B6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg></span>CSS</li><li><span class="si" style="--c:#d4b106"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg></span>JavaScript</li><li><span class="si" style="--c:#5c6f91"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"/></svg></span>C</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>도구와 서비스</h3>
+          <ul>
+            <li><span class="si" style="--c:#F05032"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg></span>Git</li><li><span class="si" style="--c:var(--text)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>GitHub</li><li><span class="si" style="--c:#FFCA28"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.89 15.672L6.255.461A.542.542 0 017.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 00-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 001.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 00-.96 0L3.53 17.984z"/></svg></span>Firebase</li><li><span class="si" style="--c:#007ACC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg></span>VS Code</li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3>하드웨어</h3>
+          <ul>
+            <li><span class="si" style="--c:#00878F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z"/></svg></span>Arduino</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="projects">
     <div class="wrap">
-      <div class="section-title">프로젝트</div>
-      <div class="grid">
-
-        <article class="card">
-          <div class="card-top">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg>
-            </div>
-            <div class="actions">
-              <a href="https://domitory-match.in-out.kr" title="배포된 사이트" aria-label="배포된 사이트 열기">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </a>
-              <a href="demo/survey.html" title="로그인 없이 설문 데모" aria-label="설문 데모 열기">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 19 12 7 20 7 4"/></svg>
-              </a>
-              <a href="project.html" title="프로젝트 설명" aria-label="프로젝트 설명 보기">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h6"/></svg>
-              </a>
-              <a href="https://github.com/nyarq/matching_site" title="팀 저장소" aria-label="팀 GitHub 저장소 열기">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-              </a>
-            </div>
-          </div>
-          <div>
-            <h2>기숙사 룸메 매칭</h2>
-            <p class="sub">창의적공학설계(AD) 06팀 기말 팀 프로젝트</p>
-          </div>
-          <div class="role">5인 팀 · 성향 입력(설문) 페이지 담당</div>
-          <p class="desc">25문항 생활 성향 검사로 NCQH-I 같은 다섯 글자 유형을 알려주고, 같은 생활관에서 잘 맞는 룸메이트를 추천하는 웹사이트입니다. 결과가 50 대 50으로 나오지 않는 점수 계산과 추천 점수 규칙을 직접 설계했습니다.</p>
-          <a class="more" href="project.html">프로젝트 설명 보기 →</a>
-          <div class="tags">
-            <span class="chip">HTML · CSS · JS</span>
-            <span class="chip">Firebase</span>
-            <span class="chip">Cloudflare Pages</span>
-            <span class="chip">GitHub 협업</span>
-          </div>
-        </article>
-
+      <div class="proj-head">
+        <h2>최신 프로젝트 <small>최근에 작업한 순서</small></h2>
+        <div class="filters" role="group" aria-label="프로젝트 종류">
+          <button type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" data-filter="team" aria-pressed="false">팀 프로젝트</button>
+          <button type="button" data-filter="solo" aria-pressed="false">개인 프로젝트</button>
+        </div>
       </div>
+      <div class="grid" id="projectGrid"><p class="empty">GitHub에서 불러오는 중이에요…</p></div>
+      <div class="more-row" id="moreRow" hidden><button type="button" class="more-btn" id="moreBtn" aria-expanded="false">프로젝트 더 보기</button></div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
     <span>© 2026 이승재</span>
     <a href="https://github.com/foam0315/foam0315.github.io">이 페이지의 저장소</a>
   </div>
 </footer>
 
+<script>
+const USER = "foam0315";
+const SELF_REPO = "foam0315.github.io";
+
+// 다른 사람 저장소에서 참여한 팀 프로젝트. 새 팀 프로젝트가 생기면 여기에 추가
+const TEAM_PROJECTS = [
+  {
+    repo: "nyarq/matching_site",
+    title: "기숙사 룸메 매칭",
+    badge: "팀 프로젝트",
+    desc: "생활 성향 검사로 유형을 알려 주고, 같은 생활관에서 잘 맞는 룸메이트를 추천하는 웹사이트예요. 창의적공학설계(AD) 06팀 기말 프로젝트.",
+    role: "내 담당: 성향 검사와 룸메이트 추천 페이지 (survey.html)",
+    links: [
+      { text: "프로젝트 설명", href: "project.html" },
+      { text: "검사해 보기", href: "demo/survey.html" },
+      { text: "사이트", href: "https://domitory-match.in-out.kr" },
+      { text: "저장소", href: "https://github.com/nyarq/matching_site" },
+    ],
+    fallbackDate: "2026-11-22T14:25:00Z",
+    fallbackLang: "HTML",
+  },
+];
+
+// GitHub에서 쓰는 언어 색
+const LANG_COLORS = {
+  JavaScript: "#f1e05a", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#663399", Python: "#3572A5",
+  C: "#555555", "C++": "#f34b7d", Java: "#b07219", Kotlin: "#A97BFF", Swift: "#F05138",
+  Go: "#00ADD8", Rust: "#dea584", "C#": "#178600", Shell: "#89e051", "Jupyter Notebook": "#DA5B0B",
+  Dart: "#00B4AB", Vue: "#41b883", SCSS: "#c6538c", Arduino: "#bd79d1",
+};
+const colorOf = (lang) => LANG_COLORS[lang] || "#9aa3b2";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtDate = (iso) => { const d = new Date(iso); return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`; };
+
+async function gh(path) {
+  const res = await fetch(`https://api.github.com/${path}`, { headers: { Accept: "application/vnd.github+json" } });
+  if (!res.ok) throw new Error(`${res.status} ${path}`);
+  return res.json();
+}
+
+function renderLanguages(totals) {
+  const bar = document.getElementById("langBar"), list = document.getElementById("langList");
+  const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+  const sum = entries.reduce((s, [, v]) => s + v, 0);
+  if (!sum) { list.innerHTML = `<li class="empty">아직 언어 정보가 없어요.</li>`; bar.setAttribute("aria-label", "언어 정보 없음"); return; }
+  // 1% 미만 언어는 '기타'로 묶음
+  const main = entries.filter(([, v]) => v / sum >= 0.01);
+  const etc = sum - main.reduce((s, [, v]) => s + v, 0);
+  if (etc > 0) main.push(["기타", etc]);
+  bar.innerHTML = main.map(([l, v]) => `<i style="width:${(v / sum * 100).toFixed(2)}%;background:${l === "기타" ? "#c3c9d4" : colorOf(l)}" title="${esc(l)}"></i>`).join("");
+  bar.setAttribute("aria-label", main.map(([l, v]) => `${l} ${(v / sum * 100).toFixed(1)}%`).join(", "));
+  list.innerHTML = main.map(([l, v]) => `<li><span class="dot" style="background:${l === "기타" ? "#c3c9d4" : colorOf(l)}"></span>${esc(l)}<span class="pct">${(v / sum * 100).toFixed(1)}%</span></li>`).join("");
+}
+
+function cardHtml(p) {
+  return `
+    <article class="card">
+      <div class="card-top">
+        <h3>${esc(p.title)}</h3>
+        ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}
+      </div>
+      <p class="desc">${esc(p.desc || "설명이 아직 없어요.")}</p>
+      ${p.role ? `<p class="role">${esc(p.role)}</p>` : ""}
+      <div class="links">${p.links.map((l) => `<a href="${esc(l.href)}">${esc(l.text)}</a>`).join("")}</div>
+      <div class="meta">
+        ${p.lang ? `<span class="lang"><span class="dot" style="background:${colorOf(p.lang)}"></span>${esc(p.lang)}</span>` : ""}
+        <span>최근 작업 ${fmtDate(p.date)}</span>
+      </div>
+    </article>`;
+}
+
+async function load() {
+  const grid = document.getElementById("projectGrid");
+  const projects = [];
+  const totals = {};
+  const addLangs = (langs) => { for (const [l, v] of Object.entries(langs)) totals[l] = (totals[l] || 0) + v; };
+
+  // 1) 내 저장소 (포크와 이 포트폴리오 저장소는 제외)
+  let mine = [];
+  try {
+    mine = (await gh(`users/${USER}/repos?per_page=100&sort=pushed`)).filter((r) => !r.fork && r.name !== SELF_REPO);
+  } catch (e) { console.error(e); }
+  for (const r of mine) {
+    const links = [{ text: "저장소", href: r.html_url }];
+    if (r.homepage) links.unshift({ text: "사이트", href: r.homepage });
+    projects.push({ kind: "solo", badge: "개인 프로젝트", title: r.name, desc: r.description, lang: r.language, date: r.pushed_at, links });
+  }
+
+  // 2) 참여한 팀 저장소
+  for (const t of TEAM_PROJECTS) {
+    let date = t.fallbackDate, lang = t.fallbackLang;
+    try { const r = await gh(`repos/${t.repo}`); date = r.pushed_at; lang = r.language || lang; } catch (e) { console.error(e); }
+    projects.push({ ...t, kind: "team", date, lang });
+  }
+
+  // 3) 언어 비율: 모든 저장소의 언어별 코드 양을 더함
+  const repoNames = [...mine.map((r) => r.full_name), ...TEAM_PROJECTS.map((t) => t.repo)];
+  const results = await Promise.allSettled(repoNames.map((n) => gh(`repos/${n}/languages`)));
+  results.forEach((r) => r.status === "fulfilled" && addLangs(r.value));
+  if (results.length && results.every((r) => r.status === "rejected")) {
+    document.getElementById("langList").innerHTML = `<li class="empty">GitHub 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</li>`;
+  } else {
+    renderLanguages(totals);
+  }
+
+  projects.sort((a, b) => new Date(b.date) - new Date(a.date));
+  allProjects = projects;
+  renderProjects();
+}
+
+document.getElementById("moreBtn").addEventListener("click", () => {
+  expanded = !expanded;
+  renderProjects();
+  if (!expanded) document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+});
+
+// 전체 / 팀 프로젝트 / 개인 프로젝트 고르기
+let allProjects = [];
+let currentFilter = "all";
+const PAGE_SIZE = 6;        // 처음에는 최근 프로젝트 6개만 보여 주고, 나머지는 '더 보기'로
+let expanded = false;
+const EMPTY_TEXT = { all: "아직 공개된 프로젝트가 없어요.", team: "아직 팀 프로젝트가 없어요.", solo: "아직 개인 프로젝트가 없어요. GitHub에 저장소를 만들면 여기에 자동으로 나와요." };
+function renderProjects() {
+  const grid = document.getElementById("projectGrid");
+  const matched = allProjects.filter((p) => currentFilter === "all" || p.kind === currentFilter);
+  const shown = expanded ? matched : matched.slice(0, PAGE_SIZE);
+  grid.innerHTML = shown.length ? shown.map(cardHtml).join("") : `<p class="empty">${EMPTY_TEXT[currentFilter]}</p>`;
+  const moreRow = document.getElementById("moreRow"), moreBtn = document.getElementById("moreBtn");
+  moreRow.hidden = matched.length <= PAGE_SIZE;
+  moreBtn.textContent = expanded ? "접기" : "프로젝트 더 보기";
+  moreBtn.setAttribute("aria-expanded", String(expanded));
+}
+document.querySelectorAll(".filters button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentFilter = btn.dataset.filter;
+    expanded = false;
+    document.querySelectorAll(".filters button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    renderProjects();
+  });
+});
+
+load().catch((e) => {
+  console.error(e);
+  allProjects = TEAM_PROJECTS.map((t) => ({ ...t, kind: "team", date: t.fallbackDate, lang: t.fallbackLang }));
+  renderProjects();
+  document.getElementById("langList").innerHTML = `<li class="empty">GitHub 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</li>`;
+});
+</script>
 </body>
 </html>

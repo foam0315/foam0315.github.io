@@ -7,55 +7,64 @@
 <meta name="description" content="창의적공학설계 06팀 기숙사 룸메 매칭 프로젝트 설명 (이승재 담당: 성향 입력 페이지)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
+/* 메인 페이지와 같은 어두운 코드 에디터 색 */
+/* 메인 페이지와 같은 색 */
 :root {
-  --bg: #f7f8f6; --surface: #ffffff; --ink: #222a33; --muted: #66707c; --line: #e2e6e9;
-  --accent: #1e8560; --accent-soft: #e6f4ee; --code-bg: #f1f3f4;
-  --font-display: "Jua", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --bg: #f6f7f9; --bg-2: #ffffff; --card: #ffffff; --card-hi: #f1f3f7; --line: #e3e7ee;
+  --text: #1d2330; --muted: #667085; --blue: #3b5bdb; --violet: #3b5bdb; --cyan: #2f4fc7; --yellow: #d4a017;
   --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --font-code: "JetBrains Mono", Consolas, "D2Coding", monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #14181d; --surface: #1c2229; --ink: #e8ecf0; --muted: #9ea7b2; --line: #2e3640;
-          --accent: #45c393; --accent-soft: #1d3a30; --code-bg: #232a32; color-scheme: dark; }
+  :root:not([data-theme="light"]) {
+    --bg: #14161b; --bg-2: #1c1f26; --card: #1c1f26; --card-hi: #252a33; --line: #2d323c;
+    --text: #e6e9ef; --muted: #9aa3b2; --blue: #8ea6ff; --violet: #8ea6ff; --cyan: #a9bbff; color-scheme: dark;
+  }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.75; }
-header { border-bottom: 1px solid var(--line); background: var(--surface); }
-header .bar { max-width: 900px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.logo { font-family: var(--font-display); font-size: 1.35rem; color: var(--accent); text-decoration: none; }
-header nav a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: .95rem; }
-header nav a:hover { background: var(--accent-soft); color: var(--accent); }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.8; }
+a { color: var(--blue); }
+a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
 
-article { max-width: 900px; margin: 28px auto 60px; padding: 8px 20px; }
-.doc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 44px); overflow-wrap: anywhere; }
-.doc h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 4.5vw, 2.4rem); line-height: 1.25; margin: 0 0 12px; }
-.doc h2 { font-size: 1.4rem; margin: 2.2em 0 .6em; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft); }
-.doc h3 { font-size: 1.12rem; margin: 1.8em 0 .5em; color: var(--accent); }
+.site-head { border-bottom: 1px solid var(--line); background: var(--bg-2); position: sticky; top: 0; z-index: 5; }
+.site-head .bar { max-width: 900px; margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-left, 0px)); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.home { font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.02rem; }
+.site-head nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-head nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: .95rem; }
+.site-head nav a:hover { color: var(--text); background: var(--card); }
+
+article { max-width: 900px; margin: 28px auto 64px; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.doc { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 16px; padding: clamp(20px, 4.5vw, 48px); overflow-wrap: anywhere; }
+.doc > :first-child { margin-top: 0; }
+.doc h1 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); line-height: 1.25; margin: 0 0 14px; letter-spacing: -.02em; }
+.doc h2 { font-size: 1.45rem; line-height: 1.35; margin: 2.4em 0 .7em; padding-bottom: 10px; border-bottom: 1px dashed var(--line); color: var(--text); }
+.doc h3 { font-size: 1.1rem; margin: 1.9em 0 .5em; color: var(--violet); }
+.doc p, .doc li { max-width: 44em; }
+.doc strong { color: var(--text); }
 .doc hr { display: none; }
-.doc a { color: var(--accent); }
-.doc img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
-.doc table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: .94rem; display: block; overflow-x: auto; }
+.doc img { max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+.doc table { border-collapse: collapse; width: 100%; margin: 14px 0 20px; font-size: .93rem; display: block; overflow-x: auto; }
 .doc th, .doc td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
-.doc th { background: var(--accent-soft); }
-.doc code { font-family: var(--font-mono); font-size: .88em; background: var(--code-bg); padding: 2px 6px; border-radius: 6px; }
-.doc pre { background: var(--code-bg); border-radius: 12px; padding: 16px 18px; overflow-x: auto; line-height: 1.55; }
-.doc pre code { background: none; padding: 0; font-size: .86rem; }
-.doc blockquote { margin: 12px 0; padding: 10px 16px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; }
+.doc th { background: var(--card-hi); }
+.doc code { font-family: var(--font-code); font-size: .86em; background: var(--card-hi); color: var(--cyan); padding: 1px 6px; border-radius: 6px; }
+.doc pre { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; overflow-x: auto; line-height: 1.65; }
+.doc pre code { background: none; padding: 0; color: var(--text); font-size: .85rem; }
+.doc blockquote { margin: 14px 0; padding: 10px 16px; border-left: 3px solid var(--yellow); background: var(--card-hi); border-radius: 0 12px 12px 0; }
 .doc blockquote p { margin: 0; }
 .status { color: var(--muted); }
 </style>
 </head>
 <body>
 
-<header>
+<header class="site-head">
   <div class="bar">
-    <a class="logo" href="./">이승재</a>
+    <a class="home" href="./">이승재</a>
     <nav aria-label="주 메뉴">
       <a href="./#projects">프로젝트</a>
-      <a href="demo/survey.html">설문 데모</a>
+      <a href="demo/survey.html">검사해 보기</a>
       <a href="https://github.com/foam0315/foam0315.github.io">저장소</a>
     </nav>
   </div>
