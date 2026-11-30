@@ -215,6 +215,11 @@ const SELF_REPO = "foam0315.github.io";
 // 포트폴리오에 안 보이게 할 내 저장소 이름. 예: ["python-prime-number", "roommate"]
 const HIDDEN_REPOS = [];
 
+// GitHub 저장소 설명(About)이 비어 있을 때 카드에 대신 보여 줄 설명
+const REPO_DESCRIPTIONS = {
+  roommate: "기숙사 룸메 성향 검사 첫 버전이에요. 팀 프로젝트에 올리기 전에 혼자 만들어 본 25문항 성향 검사 페이지예요.",
+};
+
 // 다른 사람 저장소에서 참여한 팀 프로젝트. 새 팀 프로젝트가 생기면 여기에 추가
 const TEAM_PROJECTS = [
   {
@@ -231,6 +236,19 @@ const TEAM_PROJECTS = [
     ],
     fallbackDate: "2026-11-22T14:25:00Z",
     fallbackLang: "HTML",
+  },
+  {
+    repo: "nyarq/python_minigame_project_team_06",
+    title: "미니 게임 허브",
+    badge: "팀 프로젝트",
+    desc: "행맨, 숫자 야구, 가위바위보, 틱택토를 하나의 메뉴로 묶은 콘솔 게임 모음이에요. 브랜치, Pull Request, 코드 리뷰로 협업한 팀 GitHub 실습 프로젝트.",
+    role: "내 담당: 행맨 게임과 테스트 (games/hangman.py)",
+    links: [
+      { text: "행맨 코드", href: "https://github.com/nyarq/python_minigame_project_team_06/blob/main/games/hangman.py" },
+      { text: "저장소", href: "https://github.com/nyarq/python_minigame_project_team_06" },
+    ],
+    fallbackDate: "2026-10-13T14:26:00Z",
+    fallbackLang: "Python",
   },
 ];
 
@@ -305,7 +323,7 @@ async function load() {
   for (const r of mine) {
     const links = [{ text: "저장소", href: r.html_url }];
     if (r.homepage) links.unshift({ text: "사이트", href: r.homepage });
-    projects.push({ kind: "solo", badge: "개인 프로젝트", title: r.name, desc: r.description, lang: r.language, date: r.pushed_at, links });
+    projects.push({ kind: "solo", badge: "개인 프로젝트", title: r.name, desc: r.description || REPO_DESCRIPTIONS[r.name], lang: r.language, date: r.pushed_at, links });
   }
 
   // 2) 참여한 팀 저장소
