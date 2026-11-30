@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이승재 포트폴리오</title>
+<meta name="description" content="KOREATECH 이승재의 프로젝트 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #f7f8f6; --surface: #ffffff; --ink: #222a33; --muted: #66707c; --line: #e2e6e9;
+  --accent: #1e8560; --accent-soft: #e6f4ee; --chip: #eef1f3;
+  --font-display: "Jua", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14181d; --surface: #1c2229; --ink: #e8ecf0; --muted: #9ea7b2; --line: #2e3640;
+          --accent: #45c393; --accent-soft: #1d3a30; --chip: #27303a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+header { border-bottom: 1px solid var(--line); background: var(--surface); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; gap: 12px; flex-wrap: wrap; }
+.logo { font-family: var(--font-display); font-size: 1.35rem; color: var(--accent); text-decoration: none; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: .95rem; }
+nav a:hover { background: var(--accent-soft); color: var(--accent); }
+
+.hero { padding-block: 56px 36px; }
+.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 8px; line-height: 1.2; }
+.hero p { margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 40em; }
+.hero .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.chip { display: inline-block; background: var(--chip); color: var(--muted); font-size: .85rem; padding: 4px 12px; border-radius: 999px; }
+
+.section-title { display: flex; align-items: center; gap: 10px; margin: 8px 0 18px; font-size: 1.15rem; font-weight: 700; }
+.section-title::after { content: ""; flex: 1; height: 2px; background: var(--accent); opacity: .35; border-radius: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding-bottom: 56px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.icon svg { width: 24px; height: 24px; }
+.actions { display: flex; gap: 6px; }
+.actions a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); text-decoration: none; }
+.actions a:hover { border-color: var(--accent); color: var(--accent); }
+.actions svg { width: 17px; height: 17px; }
+.card h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; margin: 0; line-height: 1.25; }
+.card .sub { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+.role { font-size: .9rem; font-weight: 600; color: var(--accent); }
+.card p.desc { margin: 0; font-size: .96rem; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--accent); text-decoration: none; font-size: .95rem; }
+.more:hover { text-decoration: underline; }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+footer .wrap { padding-block: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="./">이승재</a>
+    <nav aria-label="주 메뉴">
+      <a href="#projects">프로젝트</a>
+      <a href="project.html">룸메 매칭 자세히</a>
+      <a href="https://github.com/foam0315">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>안녕하세요, 이승재입니다</h1>
+      <p>한국기술교육대학교(KOREATECH)에서 공부하고 있습니다. 창의적공학설계(AD) 팀 프로젝트로 기숙사 룸메이트 매칭 웹사이트를 만들었고, 그중 성향 입력(설문) 페이지를 맡았습니다.</p>
+      <div class="meta">
+        <span class="chip">KOREATECH 26학번</span>
+        <span class="chip">GitHub · foam0315</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-title">프로젝트</div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-top">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/></svg>
+            </div>
+            <div class="actions">
+              <a href="https://domitory-match.in-out.kr" title="배포된 사이트" aria-label="배포된 사이트 열기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a href="demo/survey.html" title="로그인 없이 설문 데모" aria-label="설문 데모 열기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 19 12 7 20 7 4"/></svg>
+              </a>
+              <a href="project.html" title="프로젝트 설명" aria-label="프로젝트 설명 보기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h6"/></svg>
+              </a>
+              <a href="https://github.com/nyarq/matching_site" title="팀 저장소" aria-label="팀 GitHub 저장소 열기">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h2>기숙사 룸메 매칭</h2>
+            <p class="sub">창의적공학설계(AD) 06팀 기말 팀 프로젝트</p>
+          </div>
+          <div class="role">5인 팀 · 성향 입력(설문) 페이지 담당</div>
+          <p class="desc">25문항 생활 성향 검사로 NCQH-I 같은 다섯 글자 유형을 알려주고, 같은 생활관에서 잘 맞는 룸메이트를 추천하는 웹사이트입니다. 결과가 50 대 50으로 나오지 않는 점수 계산과 추천 점수 규칙을 직접 설계했습니다.</p>
+          <a class="more" href="project.html">프로젝트 설명 보기 →</a>
+          <div class="tags">
+            <span class="chip">HTML · CSS · JS</span>
+            <span class="chip">Firebase</span>
+            <span class="chip">Cloudflare Pages</span>
+            <span class="chip">GitHub 협업</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 이승재</span>
+    <a href="https://github.com/foam0315/foam0315.github.io">이 페이지의 저장소</a>
+  </div>
+</footer>
+
+</body>
+</html>
